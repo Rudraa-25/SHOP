@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Core Colors - Accessible Palette */
+    --background: 0 0% 98%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 142 70% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 20% 25%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 142 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 70% 35%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 10%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 142 70% 35%;
+
+    --radius: 1rem;
+
+    /* Accessibility Mode Colors */
+    --mode-vision: 0 0% 20%;
+    --mode-motor: 199 89% 48%;
+    --mode-cognitive: 38 92% 50%;
+    --mode-hearing: 340 82% 52%;
+    --mode-standard: 142 70% 35%;
+
+    /* E-Paper Monochrome (Vision Mode) */
+    --epaper-bg: 0 0% 100%;
+    --epaper-fg: 0 0% 0%;
+    --epaper-muted: 0 0% 40%;
+    --epaper-border: 0 0% 0%;
+    --epaper-accent: 0 0% 15%;
+
+    /* Hearing Mode Visual Alerts */
+    --hearing-flash: 340 82% 52%;
+    --hearing-success: 142 70% 45%;
+    --hearing-alert: 38 92% 50%;
+
+    /* Touch Target Minimum */
+    --touch-target: 48px;
+    --touch-target-large: 64px;
+
+    /* Spacing */
+    --spacing-xs: 8px;
+    --spacing-sm: 12px;
+    --spacing-md: 16px;
+    --spacing-lg: 20px;
+    --spacing-xl: 24px;
+
+    /* Typography Scale */
+    --font-base: 16px;
+    --font-lg: 18px;
+    --font-xl: 20px;
+    --font-2xl: 24px;
+    --font-3xl: 32px;
+
+    /* Large Text Mode */
+    --font-large-base: 20px;
+    --font-large-lg: 24px;
+    --font-large-xl: 28px;
+    --font-large-2xl: 32px;
+    --font-large-3xl: 40px;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 0 0% 98%;
+
+    --card: 220 20% 14%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 220 20% 14%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 142 70% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 20%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 220 14% 20%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 142 60% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --border: 220 13% 25%;
+    --input: 220 13% 25%;
+  }
+
+  /* E-Paper Monochrome Mode (Vision) */
+  .epaper-mode {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 35%;
+    --accent: 0 0% 85%;
+    --accent-foreground: 0 0% 0%;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 0 0% 0%;
+    --destructive: 0 0% 30%;
+    --destructive-foreground: 0 0% 100%;
+  }
+
+  /* Hearing Mode - Enhanced Visual Feedback */
+  .hearing-mode {
+    --flash-color: hsl(340 82% 52%);
+  }
+
+  .hearing-mode .flash-feedback {
+    animation: flash-border 0.3s ease-out;
+  }
+
+  @keyframes flash-border {
+    0%, 100% { box-shadow: 0 0 0 0 transparent; }
+    50% { box-shadow: 0 0 0 4px hsl(340 82% 52% / 0.6); }
+  }
+
+  @keyframes success-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .hearing-success-flash {
+    animation: success-pulse 0.3s ease-out, flash-border 0.3s ease-out;
+  }
+
+  /* Large Text Mode */
+  .large-text {
+    font-size: var(--font-large-base);
+  }
+
+  .large-text h1 {
+    font-size: var(--font-large-3xl) !important;
+  }
+
+  .large-text h2 {
+    font-size: var(--font-large-2xl) !important;
+  }
+
+  .large-text h3 {
+    font-size: var(--font-large-xl) !important;
+  }
+
+  .large-text p, .large-text span, .large-text button {
+    font-size: var(--font-large-base) !important;
+  }
+
+  /* Reduced Motion */
+  .reduced-motion * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Focus Visible Enhancement */
+  *:focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  .high-contrast *:focus-visible {
+    outline: 4px solid hsl(60 100% 50%);
+    outline-offset: 4px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Skip Link */
+  .skip-link {
+    @apply absolute -top-12 left-4 z-50 bg-primary text-primary-foreground px-4 py-2 rounded-lg font-semibold;
+    transition: top 0.2s;
+  }
+
+  .skip-link:focus {
+    top: 4px;
+  }
+}
+
+@layer utilities {
+  /* Touch Target Utility */
+  .touch-target {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+  }
+
+  .touch-target-large {
+    min-width: var(--touch-target-large);
+    min-height: var(--touch-target-large);
+  }
+
+  /* Screen Reader Only */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
