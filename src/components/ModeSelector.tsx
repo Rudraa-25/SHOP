@@ -5,37 +5,37 @@ import { Eye, Hand, Brain, Ear, Sparkles } from 'lucide-react';
 const modes: { id: AccessibilityMode; label: string; icon: React.ElementType; description: string; color: string }[] = [
   {
     id: 'vision',
-    label: 'Vision',
+    label: 'Easy Read',
     icon: Eye,
-    description: 'E-paper style, large text, screen reader',
+    description: 'High contrast, large text',
     color: 'bg-mode-vision'
   },
   {
     id: 'motor',
-    label: 'Motor',
+    label: 'Big Buttons',
     icon: Hand,
-    description: 'Large buttons, voice control ready',
+    description: 'Larger touch areas, easier clicking',
     color: 'bg-mode-motor'
   },
   {
     id: 'cognitive',
-    label: 'Cognitive',
+    label: 'Simple View',
     icon: Brain,
-    description: 'Simplified layout, clear labels',
+    description: 'No distractions, clear layout',
     color: 'bg-mode-cognitive'
   },
   {
     id: 'hearing',
-    label: 'Hearing',
+    label: 'Visual Help',
     icon: Ear,
-    description: 'Visual alerts, vibration feedback',
+    description: 'Flashes and vibrations for alerts',
     color: 'bg-mode-hearing'
   },
   {
     id: 'standard',
-    label: 'Standard',
+    label: 'Default',
     icon: Sparkles,
-    description: 'Default experience with full features',
+    description: 'Standard GroceryGo experience',
     color: 'bg-mode-standard'
   },
 ];
