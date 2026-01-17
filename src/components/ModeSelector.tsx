@@ -53,9 +53,9 @@ export function ModeSelector() {
     }
     setMode(newMode);
 
-    // Play sound if switching TO hearing or cognitive, or FROM it (transition feedback)
+    // Play sound if switching TO hearing, or FROM it (transition feedback)
     // Here we just play a neutral sound as feedback for the click itself if active
-    if (newMode === 'hearing' || newMode === 'cognitive' || mode === 'hearing' || mode === 'cognitive') {
+    if (newMode === 'hearing' || mode === 'hearing') {
       // We need a small timeout to ensure the state update might have processed or just play directly
       // Actually playFeedbackSound checks the CURRENT mode, so we might need to bypass it or invoke it after render.
       // But wait, playFeedbackSound checks `mode` from closure. 

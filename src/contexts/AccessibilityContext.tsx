@@ -62,8 +62,8 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
 
   // Sound feedback helper using Web Audio API
   const playFeedbackSound = (type: 'success' | 'alert' | 'neutral') => {
-    // Only play for hearing or cognitive modes
-    if (mode !== 'hearing' && mode !== 'cognitive') return;
+    // Only play for hearing mode
+    if (mode !== 'hearing') return;
 
     try {
       const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
