@@ -22,6 +22,7 @@ interface AccessibilityContextType {
   cartTotal: number;
   cartCount: number;
   announceToScreenReader: (message: string) => void;
+  playFeedbackSound: (type: 'success' | 'alert' | 'neutral') => void;
 }
 
 const AccessibilityContext = createContext<AccessibilityContextType | undefined>(undefined);
@@ -42,7 +43,7 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const body = document.body;
     body.classList.remove('epaper-mode', 'large-text', 'reduced-motion', 'hearing-mode');
-    
+
     switch (mode) {
       case 'vision':
         body.classList.add('epaper-mode', 'large-text');
@@ -59,34 +60,84 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
     }
   }, [mode]);
 
+  // Sound feedback helper using Web Audio API
+  const playFeedbackSound = (type: 'success' | 'alert' | 'neutral') => {
+    // Only play for hearing or cognitive modes
+    if (mode !== 'hearing' && mode !== 'cognitive') return;
+
+    try {
+      const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
+      if (!AudioContext) return;
+
+      const ctx = new AudioContext();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      const now = ctx.currentTime;
+
+      if (type === 'success') {
+        // Higher pitched "ting"
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.exponentialRampToValueAtTime(1200, now + 0.1);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      } else if (type === 'alert') {
+        // Lower pitched "bop"
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(150, now);
+        osc.frequency.exponentialRampToValueAtTime(100, now + 0.1);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      } else {
+        // Neutral "blip"
+        osc.frequency.setValueAtTime(400, now);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      }
+    } catch (e) {
+      console.error("Audio playback failed", e);
+    }
+  };
+
   const addToCart = (item: Omit<CartItem, 'quantity'>) => {
     setCart(prev => {
       const existing = prev.find(i => i.id === item.id);
       if (existing) {
-        return prev.map(i => 
+        return prev.map(i =>
           i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
         );
       }
       return [...prev, { ...item, quantity: 1 }];
     });
-    
-    // Vibrate for hearing mode feedback
+
+    // Vibrate and Sound
     if (mode === 'hearing') {
-      vibrate([50, 30, 50]); // Short success pattern
+      vibrate([50, 30, 50]);
     }
-    
+    playFeedbackSound('success');
+
     announceToScreenReader(`${item.name} added to cart`);
   };
 
   const removeFromCart = (id: string) => {
     const item = cart.find(i => i.id === id);
     setCart(prev => prev.filter(i => i.id !== id));
-    
-    // Vibrate for hearing mode feedback
+
+    // Vibrate and Sound
     if (mode === 'hearing') {
-      vibrate(100); // Single vibration for removal
+      vibrate(100);
     }
-    
+    playFeedbackSound('alert');
+
     if (item) {
       announceToScreenReader(`${item.name} removed from cart`);
     }
@@ -97,24 +148,26 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
       removeFromCart(id);
       return;
     }
-    setCart(prev => prev.map(i => 
+    setCart(prev => prev.map(i =>
       i.id === id ? { ...i, quantity } : i
     ));
-    
-    // Vibrate for hearing mode feedback
+
+    // Vibrate and Sound
     if (mode === 'hearing') {
-      vibrate(30); // Quick tap
+      vibrate(30);
     }
+    playFeedbackSound('neutral');
   };
 
   const clearCart = () => {
     setCart([]);
-    
-    // Long vibration for clear action
+
+    // Vibrate and Sound
     if (mode === 'hearing') {
       vibrate([100, 50, 100]);
     }
-    
+    playFeedbackSound('alert');
+
     announceToScreenReader('Cart cleared');
   };
 
@@ -138,12 +191,13 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
       cartTotal,
       cartCount,
       announceToScreenReader,
+      playFeedbackSound,
     }}>
       {children}
       {/* Live Region for Screen Reader Announcements */}
-      <div 
-        role="status" 
-        aria-live="polite" 
+      <div
+        role="status"
+        aria-live="polite"
         aria-atomic="true"
         className="sr-only"
       >

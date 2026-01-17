@@ -22,10 +22,11 @@ If you haven't already, turn this folder into a git repository and push it to Gi
 3.  Create a new repository on GitHub (keep it empty).
 4.  Link your local repo to GitHub:
     ```bash
-    git remote add origin https://github.com/YOUR_USERNAME/easy-reach-shop.git
+    git remote add origin https://github.com/Rudraa-25/SHOP.git
     git branch -M main
     git push -u origin main
     ```
+    *Note: I have already configured the remote and branch for you. You just need to run `git push -u origin main` and sign in when prompted!*
 
 ## Step 2: Import into Vercel
 
